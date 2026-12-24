@@ -1,4 +1,4 @@
-﻿<Project Sdk="Godot.NET.Sdk/4.5.1">
+<Project Sdk="Godot.NET.Sdk/4.5.1">
 
     <PropertyGroup>
         <TargetFramework>net9.0</TargetFramework>
@@ -43,6 +43,8 @@
     <Target Name="PostBuild" AfterTargets="Build"
             Condition="'$(Configuration)' == 'ExportDebug' and Exists('$(ModDeployDir)')">
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
+        <Copy SourceFiles="data/attachment-anchors.json" DestinationFolder="$(ModDeployDir)/data"
+              Condition="Exists('data/attachment-anchors.json') and !Exists('$(ModDeployDir)/data/attachment-anchors.json')" />
     </Target>
 
 </Project>

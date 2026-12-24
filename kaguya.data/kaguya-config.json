@@ -1,0 +1,22 @@
+{
+  "schema": "kaguya-mod",
+  "schemaVersion": 1,
+  "modId": "KaguyaSilentRavenSkin",
+  "displayNameZh": "KaguyaSilentRavenSkin",
+  "portraits": {
+    "icon": "res://images/ui/top_panel/character_icon_silent.png",
+    "christmas": "res://images/ui/top_panel/character_icon_silent_MC.png",
+    "lunarNewYear": "res://images/ui/top_panel/character_icon_silent_CNY.png"
+  },
+  "summaryZh": "静默猎手的渡鸦疫医皮肤。外观模式与选角界面同步，圣诞帽可在第三方设置中调整。",
+  "workshopId": 3786286239,
+  "supports": [
+    "santaHats"
+  ],
+  "modes": [
+    "Live mode",
+    "Live mode cat",
+    "Vanilla",
+    "Vanilla cat"
+  ]
+}

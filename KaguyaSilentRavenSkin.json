@@ -2,13 +2,11 @@
   "id":"KaguyaSilentRavenSkin",
   "pck_name": "KaguyaSilentRavenSkin",
   "name": "KaguyaSilentRavenSkin",
-  "author": "null",
-  "description": "A Skin for Silent",
-  "version": "v0.1",
+  "author": "Shirayoi=Kaguya",
+  "description": "A Skin for Silent for beta",
+  "version": "v0.1.7",
+  "min_game_version": "0.115.0",
   "has_pck": true,
   "has_dll": true,
-  "dependencies": [
-    "BaseLib"
-  ],
   "affects_gameplay": false
 }

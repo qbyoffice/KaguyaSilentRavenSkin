@@ -1,0 +1,9 @@
+{
+  "schema": "kaguya-skin",
+  "schemaVersion": 1,
+  "modId": "KaguyaSilentRavenSkin",
+  "displayNameZh": "渡鸦疫医",
+  "icon": "res://images/ui/top_panel/character_icon_silent.png",
+  "christmas": "res://images/ui/top_panel/character_icon_silent_MC.png",
+  "lunarNewYear": "res://images/ui/top_panel/character_icon_silent_CNY.png"
+}
