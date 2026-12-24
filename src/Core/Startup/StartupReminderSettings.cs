@@ -6,12 +6,18 @@ namespace KaguyaSilentRavenSkin.Core.Startup;
 
 internal static class StartupReminderSettings
 {
-    internal const string SaveDirectory = "user://kaguya.config/Kaguya.skin/KaguyaSilentRavenSkin";
+    internal const string SaveDirectory = "user://kaguya.config/Kaguya.lib/KaguyaSilentRavenSkin";
     internal const string ModePath = SaveDirectory + "/kaguyaMode.json";
 
     internal static void MigrateLegacySettings()
     {
-        var old = Godot.ProjectSettings.GlobalizePath("user://Kugaya.skin/KaguyaSilentRavenSkin");
+        MigrateFrom("user://kaguya.config/Kaguya.skin/KaguyaSilentRavenSkin");
+        MigrateFrom("user://Kugaya.skin/KaguyaSilentRavenSkin");
+    }
+
+    private static void MigrateFrom(string sourceDirectory)
+    {
+        var old = Godot.ProjectSettings.GlobalizePath(sourceDirectory);
         if (!Directory.Exists(old)) return;
         var directory = Godot.ProjectSettings.GlobalizePath(SaveDirectory);
         foreach (var name in new[] { "kaguyaMode.json", "layout.json", "startupReminder.json" })
