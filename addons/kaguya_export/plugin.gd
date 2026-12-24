@@ -30,4 +30,4 @@ class KaguyaExport extends EditorExportPlugin:
         for file in [CONFIG, LEGACY]:
             var source: String = SOURCE + file
             if FileAccess.file_exists(source):
-                add_file("res://" + id + "/data/" + file, FileAccess.get_file_as_bytes(source), false)
+                add_file("res://" + id + "/kaguya.data/" + file, FileAccess.get_file_as_bytes(source), false)
