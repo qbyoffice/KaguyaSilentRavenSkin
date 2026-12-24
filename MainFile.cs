@@ -22,6 +22,7 @@ public partial class MainFile : Node
 
     public static void Initialize()
     {
+        Core.Startup.StartupReminderSettings.MigrateLegacySettings();
         InitializeTools();
         Harmony harmony = new(ModId);
         harmony.PatchAll();

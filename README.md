@@ -9,6 +9,12 @@
 
 > 一名渡鸦疫医，已悄然加入今夜的狩猎。
 
+## 外观设置
+
+安装对应游戏版本的 [KaguyaLib](https://github.com/qbyoffice/STS2-KaguyaLib) 后，可以在主菜单切换 Live mode、Live mode cat、Vanilla 和 Vanilla cat。在“外观设置”下拉框中选择一个模式，和选角界面共用存档。模式、菜单布局和启动提醒保存在 `user://kaguya.config/Kaguya.skin/KaguyaSilentRavenSkin/`。首次启动自动迁移旧文件。节日头像独立开关，圣诞帽联动在第三方设置页调整。
+
+[配置](kaguya.data/kaguya-config.json) 随 PCK 导出。[模组图片](KaguyaSilentRavenSkin/mod_image.png) 同时用于游戏模组页和 KaguyaLib。更新时请一起替换对应版本的 DLL 和 PCK。
+
 ## 美术组
 - 原画：白宵燿夜（Shirayoi=Kaguya）
 - 动画：小丧狗
