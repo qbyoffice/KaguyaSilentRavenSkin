@@ -17,13 +17,13 @@
 
     <ItemGroup>
       <Reference Include="0Harmony">
-        <HintPath>F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
+        <HintPath>D:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
       </Reference>
       <Reference Include="GodotSharp">
         <HintPath>..\libs\GodotSharp.dll</HintPath>
       </Reference>
       <Reference Include="sts2">
-        <HintPath>F:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\sts2.dll</HintPath>
+        <HintPath>D:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\sts2.dll</HintPath>
       </Reference>
     </ItemGroup>
 
@@ -37,7 +37,7 @@
 
     <!-- The installed mod folder may differ from the assembly name. -->
     <PropertyGroup>
-        <ModDeployDir Condition="'$(ModDeployDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\SilentSkinMod</ModDeployDir>
+        <ModDeployDir Condition="'$(ModDeployDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\KaguyaSilentRavenSkin</ModDeployDir>
     </PropertyGroup>
 
     <Target Name="PostBuild" AfterTargets="Build"
