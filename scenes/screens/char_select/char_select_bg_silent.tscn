@@ -310,10 +310,10 @@ follow_viewport_enabled = true
 [node name="MenuRoot" type="Control" parent="KuguyaLayer"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 1412.0
-offset_top = 488.0
-offset_right = 1452.0
-offset_bottom = 528.0
+offset_left = 1587.0
+offset_top = 604.0
+offset_right = 1627.0
+offset_bottom = 644.0
 script = ExtResource("15_d3thw")
 option_names = Array[String](["Live mode", "Live mode_cat", "Vanilla", "Vanilla_cat"])
 tex_normal_list = Array[Texture2D]([ExtResource("16_d3thw"), ExtResource("16_d3thw"), ExtResource("16_d3thw"), ExtResource("16_d3thw")])
