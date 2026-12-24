@@ -22,7 +22,7 @@ signal option_selected(index: int, option_name: String)
 @export_group("存档")
 @export var auto_save: bool = true
 
-const SAVE_DIR    := "user://kaguya.config/Kaguya.lib/KaguyaSilentRavenSkin"
+const SAVE_DIR    := "user://kaguya.config/kaguya.lib/KaguyaSilentRavenSkin"
 const LAYOUT_FILE := SAVE_DIR + "/layout.json"
 const MODE_FILE   := SAVE_DIR + "/kaguyaMode.json"
 

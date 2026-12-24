@@ -6,12 +6,15 @@ namespace KaguyaSilentRavenSkin.Core.Startup;
 
 internal static class StartupReminderSettings
 {
-    internal const string SaveDirectory = "user://kaguya.config/Kaguya.lib/KaguyaSilentRavenSkin";
+    internal const string SaveDirectory = "user://kaguya.config/kaguya.lib/KaguyaSilentRavenSkin";
     internal const string ModePath = SaveDirectory + "/kaguyaMode.json";
 
     internal static void MigrateLegacySettings()
     {
+        // Only read these old locations. All new files go under SaveDirectory.
+        MigrateFrom("user://kaguya.config/Kaguya.lib/KaguyaSilentRavenSkin");
         MigrateFrom("user://kaguya.config/Kaguya.skin/KaguyaSilentRavenSkin");
+        MigrateFrom("user://kaguya.config/kaguya.skin/KaguyaSilentRavenSkin");
         MigrateFrom("user://Kugaya.skin/KaguyaSilentRavenSkin");
     }
 
