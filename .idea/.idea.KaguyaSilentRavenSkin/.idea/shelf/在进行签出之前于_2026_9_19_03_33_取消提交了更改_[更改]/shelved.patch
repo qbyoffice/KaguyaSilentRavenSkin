@@ -1,0 +1,196 @@
+Index: scenes/screens/char_select/char_select_bg_silent.tscn
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+>[gd_scene load_steps=24 format=3 uid=\"uid://fcuocamiai2r\"]\n\n[ext_resource type=\"Shader\" uid=\"uid://bwa5alqqsss7h\" path=\"res://shaders/vfx/vfx_stepped_shader_fire_add.tres\" id=\"3_d7gfu\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://dvrqs4oc7u8c1\" path=\"res://images/vfx/tileable_noise_1.png\" id=\"4_xbqpc\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://c3fjcj3s7ahsu\" path=\"res://images/vfx/light.png\" id=\"5_xp3hp\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://c2gaimscc2lx1\" path=\"res://images/vfx/tileable_noise_2.png\" id=\"6_4op7v\"]\n[ext_resource type=\"SpineSkeletonDataResource\" uid=\"uid://bfgiegm6fg76q\" path=\"res://silent/animations/character_select/characterselect_silent_skel_data.tres\" id=\"6_catwu\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://d2y3ee2o52m10\" path=\"res://images/vfx/fire/wave_noise_round.png\" id=\"7_i05fu\"]\n[ext_resource type=\"Script\" uid=\"uid://e3nlgaa23pjk\" path=\"res://scenes/backgrounds/little_light_script.gd\" id=\"8_catwu\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://bbp7564qvqp6a\" path=\"res://images/vfx/dot.png\" id=\"9_3lbej\"]\n[ext_resource type=\"Script\" uid=\"uid://dsnksqk0f4tja\" path=\"res://src/Core/HeadBoneClickToggle.cs\" id=\"11_3lbej\"]\n[ext_resource type=\"Script\" uid=\"uid://b65uwe7w48kg8\" path=\"res://src/Core/Nodes/Animation/KaguyaSilentHeadPressInteractor.cs\" id=\"11_xp3hp\"]\n[ext_resource type=\"Script\" uid=\"uid://bo5ai6jesch3v\" path=\"res://src/Core/KaguyaSelectUI/MenuRoot.gd\" id=\"15_d3thw\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://d038w2lax7elv\" path=\"res://silent/animations/silent_button/frame/frame_off.png\" id=\"15_vq3mu\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://tmbfoinhnnjw\" path=\"res://silent/animations/silent_button/off.png\" id=\"16_d3thw\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://cjbwid1inf40\" path=\"res://silent/animations/silent_button/frame/frame.png\" id=\"16_hqyr3\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://cy50eqh0jaoda\" path=\"res://silent/animations/silent_button/Hover.png\" id=\"17_o2o77\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://b0xlqj5xaa37h\" path=\"res://silent/animations/silent_button/frame/frame_Hover.png\" id=\"18_ajvnn\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://doggr7xcm8gf\" path=\"res://silent/animations/silent_button/click.png\" id=\"18_kqwxe\"]\n[ext_resource type=\"Texture2D\" uid=\"uid://uuqpxeiw837x\" path=\"res://silent/animations/silent_button/on.png\" id=\"19_jqgyh\"]\n[ext_resource type=\"Material\" uid=\"uid://c4ycqv0gdxvmr\" path=\"res://themes/canvas_item_material_additive_shared.tres\" id=\"shared_additive_mat\"]\n\n[sub_resource type=\"ShaderMaterial\" id=\"ShaderMaterial_vq3mu\"]\nshader = ExtResource(\"3_d7gfu\")\nshader_parameter/OuterColor = Color(0.190701, 0.255694, 0.0401071, 0.541176)\nshader_parameter/InnerColorStep = Vector2(0.975, 0.99)\nshader_parameter/Noise2Strength = 1.0\nshader_parameter/Noise2Scaling = Vector2(0.5, 0.5)\nshader_parameter/Noise2Panning = Vector2(0.05, 0.05)\nshader_parameter/Noise2Texture = ExtResource(\"4_xbqpc\")\nshader_parameter/Noise1Strength = 1.0\nshader_parameter/Noise1Scaling = Vector2(0.5, 0.5)\nshader_parameter/Noise1Panning = Vector2(0.1, 0.1)\nshader_parameter/Noise1Texture = ExtResource(\"4_xbqpc\")\nshader_parameter/InvertNoiseMask = true\nshader_parameter/NoiseMaskScale = Vector2(1, 2)\nshader_parameter/NoiseMaskOffset = Vector2(0, -0.63)\nshader_parameter/NoiseMask = ExtResource(\"5_xp3hp\")\nshader_parameter/Distortion2Scale = Vector2(1, 1)\nshader_parameter/Distortion2Panning = Vector2(0.045, 0.05)\nshader_parameter/Distortion2Texture = ExtResource(\"5_xp3hp\")\nshader_parameter/Distortion2Strength = 0.1\nshader_parameter/Distortion1Scale = Vector2(1, 1)\nshader_parameter/Distortion1Panning = Vector2(0.06, 0.05)\nshader_parameter/Distortion1Texture = ExtResource(\"4_xbqpc\")\nshader_parameter/Distortion1Strength = 0.095\nshader_parameter/DistortionMaskScale = Vector2(1, 1.2)\nshader_parameter/DistortionMaskOffset = Vector2(0, -0.025)\nshader_parameter/DistortionMask = ExtResource(\"6_4op7v\")\nshader_parameter/InnerColor = Color(0, 0, 0, 1)\nshader_parameter/OuterStep = Vector2(0.285, 0.99)\n\n[sub_resource type=\"Curve\" id=\"Curve_a3cof\"]\n_data = [Vector2(0, 0.417635), 0.0, 0.0, 0, 0, Vector2(0.502521, 0.507939), 0.0, 0.0, 0, 0, Vector2(1, 0.423164), 0.0, 0.0, 0, 0]\npoint_count = 3\n\n[sub_resource type=\"Gradient\" id=\"Gradient_ajvnn\"]\noffsets = PackedFloat32Array(0, 0.607407, 0.994413)\ncolors = PackedColorArray(0.427493, 0.427493, 0.427493, 1, 1, 1, 1, 1, 0.427451, 0.427451, 0.427451, 1)\n\n[sub_resource type=\"Gradient\" id=\"Gradient_8v4pi\"]\noffsets = PackedFloat32Array(0, 0.178337)\ncolors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)\n\n[node name=\"SilentBg\" type=\"Control\"]\nlayout_mode = 3\nanchors_preset = 8\nanchor_left = 0.5\nanchor_top = 0.5\nanchor_right = 0.5\nanchor_bottom = 0.5\noffset_left = -960.0\noffset_top = -521.0\noffset_right = 1600.0\noffset_bottom = 679.0\ngrow_horizontal = 2\ngrow_vertical = 2\npivot_offset = Vector2(1280, 600)\n\n[node name=\"stink_lines\" type=\"Sprite2D\" parent=\".\"]\nmaterial = SubResource(\"ShaderMaterial_vq3mu\")\nposition = Vector2(950, 659)\nscale = Vector2(9.76582, 4.88672)\ntexture = ExtResource(\"7_i05fu\")\n\n[node name=\"SpineSprite\" type=\"SpineSprite\" parent=\".\"]\nskeleton_data_res = ExtResource(\"6_catwu\")\npreview_skin = \"default\"\npreview_animation = \"animation\"\npreview_frame = false\npreview_time = 0.0\nposition = Vector2(-587.00006, -446)\nscale = Vector2(0.65, 0.65)\n\n[node name=\"light_small2\" type=\"CPUParticles2D\" parent=\".\"]\nmaterial = ExtResource(\"shared_additive_mat\")\nposition = Vector2(1638, -51)\nrotation = 3.1032\namount = 1\ntexture = ExtResource(\"5_xp3hp\")\nlifetime = 3.0\nlocal_coords = true\ngravity = Vector2(0, 0)\nscale_amount_min = 20.0\nscale_amount_max = 20.0\nscale_amount_curve = SubResource(\"Curve_a3cof\")\ncolor = Color(0.670657, 0.444708, 5.77569e-07, 0.4)\ncolor_ramp = SubResource(\"Gradient_ajvnn\")\nscript = ExtResource(\"8_catwu\")\n\n[node name=\"ash2\" type=\"CPUParticles2D\" parent=\".\"]\nposition = Vector2(-69, 1361)\namount = 20\ntexture = ExtResource(\"9_3lbej\")\nlifetime = 15.0\npreprocess = 15.0\nlocal_coords = true\nemission_shape = 3\nemission_rect_extents = Vector2(800, 500)\ngravity = Vector2(20, -10)\norbit_velocity_max = 0.03\nradial_accel_max = 1.0\nangle_max = 353.6\ncolor = Color(0.501961, 0.701961, 0.270588, 0.137255)\ncolor_ramp = SubResource(\"Gradient_8v4pi\")\n\n[node name=\"ash3\" type=\"CPUParticles2D\" parent=\".\"]\nposition = Vector2(-151, 1361)\namount = 20\ntexture = ExtResource(\"9_3lbej\")\nlifetime = 15.0\npreprocess = 15.0\nlocal_coords = true\nemission_shape = 3\nemission_rect_extents = Vector2(800, 500)\ngravity = Vector2(20, -10)\norbit_velocity_max = 0.03\nradial_accel_max = 1.0\nangle_max = 353.6\nscale_amount_min = 0.1\nscale_amount_max = 0.3\ncolor = Color(0.501961, 0.701961, 0.270588, 0.431373)\ncolor_ramp = SubResource(\"Gradient_8v4pi\")\n\n[node name=\"Press_Head\" type=\"Control\" parent=\".\"]\nanchors_preset = 0\noffset_left = 1545.0\noffset_top = 245.0\noffset_right = 1732.0\noffset_bottom = 429.0\nscript = ExtResource(\"11_xp3hp\")\n\n[node name=\"MenuRoot\" type=\"Control\" parent=\".\"]\nanchors_preset = 0\noffset_left = 150.0\noffset_top = 62.0\noffset_right = 190.0\noffset_bottom = 102.0\nscript = ExtResource(\"15_d3thw\")\noption_names = Array[String]([\"Live mode\", \"Live mode_cat\", \"NSFW\", \"NSFW_cat\"])\ntex_normal_list = Array[Texture2D]([ExtResource(\"16_d3thw\"), ExtResource(\"16_d3thw\"), ExtResource(\"16_d3thw\"), ExtResource(\"16_d3thw\")])\ntex_hover_list = Array[Texture2D]([ExtResource(\"17_o2o77\"), ExtResource(\"17_o2o77\"), ExtResource(\"17_o2o77\"), ExtResource(\"17_o2o77\")])\ntex_pressed_list = Array[Texture2D]([ExtResource(\"18_kqwxe\"), ExtResource(\"18_kqwxe\"), ExtResource(\"18_kqwxe\"), ExtResource(\"18_kqwxe\")])\ntex_selected_list = Array[Texture2D]([ExtResource(\"19_jqgyh\"), ExtResource(\"19_jqgyh\"), ExtResource(\"19_jqgyh\"), ExtResource(\"19_jqgyh\")])\noption_width = 195.0\noption_height = 50.0\noption_gap = 0.0\n\n[node name=\"SettingsIcon\" type=\"TextureButton\" parent=\"MenuRoot\"]\nlayout_mode = 0\noffset_right = 40.0\noffset_bottom = 40.0\ntoggle_mode = true\ntexture_normal = ExtResource(\"15_vq3mu\")\ntexture_pressed = ExtResource(\"16_hqyr3\")\ntexture_hover = ExtResource(\"18_ajvnn\")\n\n[node name=\"OptionsRoot\" type=\"Control\" parent=\"MenuRoot\"]\nanchors_preset = 0\noffset_top = 44.0\noffset_right = 40.0\noffset_bottom = 84.0\n\n[node name=\"HeadBoneClickToggle\" type=\"Control\" parent=\".\"]\nanchors_preset = 0\noffset_right = 40.0\noffset_bottom = 40.0\nscript = ExtResource(\"11_3lbej\")\n
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/scenes/screens/char_select/char_select_bg_silent.tscn b/scenes/screens/char_select/char_select_bg_silent.tscn
+--- a/scenes/screens/char_select/char_select_bg_silent.tscn	(revision 926825a49d807d7b62384b2e22c64c410fee4970)
++++ b/scenes/screens/char_select/char_select_bg_silent.tscn	(date 1789760007707)
+@@ -1,10 +1,11 @@
+-[gd_scene load_steps=24 format=3 uid="uid://fcuocamiai2r"]
++[gd_scene load_steps=26 format=3 uid="uid://fcuocamiai2r"]
+ 
+ [ext_resource type="Shader" uid="uid://bwa5alqqsss7h" path="res://shaders/vfx/vfx_stepped_shader_fire_add.tres" id="3_d7gfu"]
+ [ext_resource type="Texture2D" uid="uid://dvrqs4oc7u8c1" path="res://images/vfx/tileable_noise_1.png" id="4_xbqpc"]
+ [ext_resource type="Texture2D" uid="uid://c3fjcj3s7ahsu" path="res://images/vfx/light.png" id="5_xp3hp"]
+ [ext_resource type="Texture2D" uid="uid://c2gaimscc2lx1" path="res://images/vfx/tileable_noise_2.png" id="6_4op7v"]
+ [ext_resource type="SpineSkeletonDataResource" uid="uid://bfgiegm6fg76q" path="res://silent/animations/character_select/characterselect_silent_skel_data.tres" id="6_catwu"]
++[ext_resource type="Script" uid="uid://b0oho7pjc1dtg" path="res://src/Core/Nodes/Animation/NSpineAutoPlayer.cs" id="7_8v4pi"]
+ [ext_resource type="Texture2D" uid="uid://d2y3ee2o52m10" path="res://images/vfx/fire/wave_noise_round.png" id="7_i05fu"]
+ [ext_resource type="Script" uid="uid://e3nlgaa23pjk" path="res://scenes/backgrounds/little_light_script.gd" id="8_catwu"]
+ [ext_resource type="Texture2D" uid="uid://bbp7564qvqp6a" path="res://images/vfx/dot.png" id="9_3lbej"]
+@@ -50,6 +51,8 @@
+ shader_parameter/InnerColor = Color(0, 0, 0, 1)
+ shader_parameter/OuterStep = Vector2(0.285, 0.99)
+ 
++[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d3thw"]
++
+ [sub_resource type="Curve" id="Curve_a3cof"]
+ _data = [Vector2(0, 0.417635), 0.0, 0.0, 0, 0, Vector2(0.502521, 0.507939), 0.0, 0.0, 0, 0, Vector2(1, 0.423164), 0.0, 0.0, 0, 0]
+ point_count = 3
+@@ -92,6 +95,154 @@
+ position = Vector2(-587.00006, -446)
+ scale = Vector2(0.65, 0.65)
+ 
++[node name="_SpineMesh2D_148096" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148097" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148098" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148099" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148100" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148101" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148102" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148103" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148104" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148105" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148106" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148107" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148108" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148109" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148110" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148111" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148112" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_148113" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230945" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230946" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230947" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230948" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230949" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230950" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230951" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230952" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230953" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230954" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230955" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230956" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230957" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230958" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230959" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230960" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230961" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="_SpineMesh2D_230962" type="SpineMesh2D" parent="SpineSprite"]
++show_behind_parent = true
++material = SubResource("CanvasItemMaterial_d3thw")
++
++[node name="NSpineAutoPlayer" type="Node" parent="SpineSprite"]
++script = ExtResource("7_8v4pi")
++metadata/_custom_type_script = "uid://b0oho7pjc1dtg"
++
+ [node name="light_small2" type="CPUParticles2D" parent="."]
+ material = ExtResource("shared_additive_mat")
+ position = Vector2(1638, -51)
+@@ -162,7 +313,7 @@
+ tex_hover_list = Array[Texture2D]([ExtResource("17_o2o77"), ExtResource("17_o2o77"), ExtResource("17_o2o77"), ExtResource("17_o2o77")])
+ tex_pressed_list = Array[Texture2D]([ExtResource("18_kqwxe"), ExtResource("18_kqwxe"), ExtResource("18_kqwxe"), ExtResource("18_kqwxe")])
+ tex_selected_list = Array[Texture2D]([ExtResource("19_jqgyh"), ExtResource("19_jqgyh"), ExtResource("19_jqgyh"), ExtResource("19_jqgyh")])
+-option_width = 195.0
++option_width = 240.0
+ option_height = 50.0
+ option_gap = 0.0
+ 
