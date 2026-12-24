@@ -74,12 +74,12 @@ public partial class KaguyaSilentHeadPressInteractor : Control
 				if (_isLongPressTriggered)
 				{
 					PlayAnimation(TrackHead, ReleaseAnim, false);
-					_animationState.AddEmptyAnimation(TrackHead);
+					_animationState.BoundObject.Call("add_empty_animation", TrackHead, 0f, 0f);
 				}
 				else
 				{
 					PlayAnimation(TrackHead, ClickAnim, false);
-					_animationState.AddEmptyAnimation(TrackHead);
+					_animationState.BoundObject.Call("add_empty_animation", TrackHead, 0f, 0f);
 				}
 
 				_isLongPressTriggered = false;
