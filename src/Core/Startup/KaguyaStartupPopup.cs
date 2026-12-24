@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Nodes.GodotExtensions;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 
-namespace SilentSkinMod.Core.Startup;
+namespace KaguyaSilentRavenSkin.Core.Startup;
 
 public partial class KaguyaStartupPopup : Control, IScreenContext
 {

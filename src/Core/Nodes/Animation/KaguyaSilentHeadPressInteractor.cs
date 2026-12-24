@@ -1,7 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 
-namespace SilentSkinMod.Core.Nodes.Animation;
+namespace KaguyaSilentRavenSkin.Core.Nodes.Animation;
 
 [GlobalClass]
 [GodotClassName("KaguyaSilentHeadPressInteractor")]

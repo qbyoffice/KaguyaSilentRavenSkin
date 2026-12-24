@@ -2,7 +2,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace SilentSkinMod.Core.Startup;
+namespace KaguyaSilentRavenSkin.Core.Startup;
 
 internal static class StartupReminderSettings
 {

@@ -35,8 +35,14 @@
       <Content Include="sc.info" />
     </ItemGroup>
 
-    <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-		<Exec Command="xcopy /Y &quot;&quot;D:\sts2_project\SilentSkinMod\.godot\mono\temp\bin\ExportDebug\SilentSkinMod.dll&quot;&quot; &quot;D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\SilentSkinMod&quot;" />
+    <!-- The installed mod folder may differ from the assembly name. -->
+    <PropertyGroup>
+        <ModDeployDir Condition="'$(ModDeployDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\SilentSkinMod</ModDeployDir>
+    </PropertyGroup>
+
+    <Target Name="PostBuild" AfterTargets="Build"
+            Condition="'$(Configuration)' == 'ExportDebug' and Exists('$(ModDeployDir)')">
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDeployDir)" SkipUnchangedFiles="true" />
     </Target>
 
 </Project>
