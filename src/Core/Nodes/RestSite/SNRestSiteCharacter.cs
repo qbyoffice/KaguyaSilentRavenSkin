@@ -1,7 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Nodes.RestSite;
 
-namespace SilentSkinMod.Core.Nodes.RestSite;
+namespace KaguyaSilentRavenSkin.Core.Nodes.RestSite;
 
 [GlobalClass]
 public partial class SNRestSiteCharacter : NRestSiteCharacter

@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Animation;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using System.Reflection;
 
-namespace SilentSkinMod.Core.Nodes.Combat;
+namespace KaguyaSilentRavenSkin.Core.Nodes.Combat;
 
 [GlobalClass]
 public partial class SNCreatureVisuals : NCreatureVisuals

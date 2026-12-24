@@ -1,12 +1,12 @@
 {
-  "id":"SilentSkinMod",
-  "pck_name": "SilentSkinMod",
-  "name": "SilentSkinMod",
+  "id":"KaguyaSilentRavenSkin",
+  "pck_name": "KaguyaSilentRavenSkin",
+  "name": "KaguyaSilentRavenSkin",
   "author": "null",
   "description": "A Skin for Silent",
   "version": "v0.1",
   "has_pck": true,
-  "has_dll": false,
+  "has_dll": true,
   "dependencies": [
     "BaseLib"
   ],

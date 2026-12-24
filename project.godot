@@ -10,11 +10,11 @@ config_version=5
 
 [application]
 
-config/name="SilentSkinMod"
+config/name="KaguyaSilentRavenSkin"
 config/features=PackedStringArray("4.5", "C#", "Mobile")
 config/icon="res://icon.svg"
 
 [dotnet]
 
-project/assembly_name="SilentSkinMod"
+project/assembly_name="KaguyaSilentRavenSkin"
 project/assembly_reload_attempts=4
