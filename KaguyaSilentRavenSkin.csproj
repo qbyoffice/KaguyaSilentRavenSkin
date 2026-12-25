@@ -37,7 +37,7 @@
 
     <!-- The installed mod folder may differ from the assembly name. -->
     <PropertyGroup>
-        <ModDeployDir Condition="'$(ModDeployDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\SilentSkinMod</ModDeployDir>
+        <ModDeployDir Condition="'$(ModDeployDir)' == ''">D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\KaguyaSilentRavenSkin</ModDeployDir>
     </PropertyGroup>
 
     <Target Name="PostBuild" AfterTargets="Build"
