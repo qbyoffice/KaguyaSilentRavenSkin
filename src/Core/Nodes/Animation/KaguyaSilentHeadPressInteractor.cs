@@ -1,7 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 
-namespace SilentSkinMod.Core.Nodes.Animation;
+namespace KaguyaSilentRavenSkin.Core.Nodes.Animation;
 
 [GlobalClass]
 [GodotClassName("KaguyaSilentHeadPressInteractor")]
@@ -21,8 +21,8 @@ public partial class KaguyaSilentHeadPressInteractor : Control
 	private bool _isPressing = false;
 	private bool _isLongPressTriggered = false;
 	private ulong _pressStartTime = 0;
-	private MegaAnimationState _animationState = null;
-	private Node _spineNode = null;
+	private MegaAnimationState? _animationState;
+	private Node? _spineNode;
 
 	private MegaAnimationState GetAnimationState()
 	{
@@ -33,19 +33,10 @@ public partial class KaguyaSilentHeadPressInteractor : Control
 		return new MegaSprite(Variant.From(_spineNode)).GetAnimationState();
 	}
 
-	private void PlayAnimation(int track, string name, bool loop)
-	{
-		if (_animationState == null) return;
-		_animationState.BoundObject.Call("set_animation", name, loop, track);
-	}
-
 	public override void _Ready()
 	{
 		_animationState = GetAnimationState();
-		if (_animationState != null)
-		{
-			PlayAnimation(TrackBody, IdleAnimation, true);
-		}
+		_animationState?.SetAnimation(IdleAnimation, true, TrackBody);
 	}
 
 	public override void _Input(InputEvent @event)
@@ -67,21 +58,10 @@ public partial class KaguyaSilentHeadPressInteractor : Control
 			else if (!mouseEvent.Pressed && _isPressing)
 			{
 				_isPressing = false;
-				float duration = (Time.GetTicksMsec() - _pressStartTime) / 1000.0f;
-
 				if (_animationState == null) return;
 
-				if (_isLongPressTriggered)
-				{
-					PlayAnimation(TrackHead, ReleaseAnim, false);
-					_animationState.AddEmptyAnimation(TrackHead);
-				}
-				else
-				{
-					PlayAnimation(TrackHead, ClickAnim, false);
-					_animationState.AddEmptyAnimation(TrackHead);
-				}
-
+				_animationState.SetAnimation(_isLongPressTriggered ? ReleaseAnim : ClickAnim, false, TrackHead);
+				_animationState.AddEmptyAnimation(TrackHead);
 				_isLongPressTriggered = false;
 			}
 		}
@@ -97,7 +77,7 @@ public partial class KaguyaSilentHeadPressInteractor : Control
 		{
 			_isLongPressTriggered = true;
 
-			PlayAnimation(TrackHead, PressStartAnim, false);
+			_animationState.SetAnimation(PressStartAnim, false, TrackHead);
 		}
 	}
 }

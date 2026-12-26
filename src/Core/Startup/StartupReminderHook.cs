@@ -5,7 +5,7 @@ using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Screens.MainMenu;
 using MegaCrit.Sts2.Core.Nodes.Screens.ScreenContext;
 
-namespace SilentSkinMod.Core.Startup;
+namespace KaguyaSilentRavenSkin.Core.Startup;
 
 [HarmonyPatch(typeof(NMainMenu), nameof(NMainMenu._Ready))]
 internal static class StartupReminderHook

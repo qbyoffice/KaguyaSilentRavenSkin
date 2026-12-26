@@ -1,14 +1,14 @@
 using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 
-namespace SilentSkinMod.Core.Nodes.Animation;
+namespace KaguyaSilentRavenSkin.Core.Nodes.Animation;
 
 [GlobalClass]
 [GodotClassName("HeadBoneClickToggle")]
 public partial class HeadBoneClickToggle : Control
 {
 	private const string ModeJsonPath =
-		"user://Kugaya.skin/KaguyaSilentRavenSkin/kaguyaMode.json";
+		KaguyaSilentRavenSkin.Core.Startup.StartupReminderSettings.ModePath;
 
 	private static readonly string[] MaskSlots = new string[]
 	{
@@ -166,7 +166,7 @@ public partial class HeadBoneClickToggle : Control
 			f.StoreString(Json.Stringify(dict, "\t"));
 		}
 
-		var da = DirAccess.Open("user://Kugaya.skin/KaguyaSilentRavenSkin");
+		var da = DirAccess.Open(KaguyaSilentRavenSkin.Core.Startup.StartupReminderSettings.SaveDirectory);
 		if (da == null) return;
 		if (da.FileExists("kaguyaMode.json")) da.Remove("kaguyaMode.json");
 		da.Rename("kaguyaMode.json.tmp", "kaguyaMode.json");

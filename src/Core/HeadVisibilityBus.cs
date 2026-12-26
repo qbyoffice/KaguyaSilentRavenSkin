@@ -1,4 +1,4 @@
-﻿using Godot;
+using Godot;
 
 public enum CharacterMode
 {
@@ -11,7 +11,7 @@ public enum CharacterMode
 public static class HeadVisibilityBus
 {
     private const string ModeJsonPath =
-        "user://Kugaya.skin/KaguyaSilentRavenSkin/kaguyaMode.json";
+        KaguyaSilentRavenSkin.Core.Startup.StartupReminderSettings.ModePath;
 
     private static CharacterMode _currentMode = CharacterMode.Live;
     private static bool _initialized = false;

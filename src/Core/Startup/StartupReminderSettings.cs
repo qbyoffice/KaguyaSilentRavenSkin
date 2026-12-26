@@ -2,11 +2,43 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace SilentSkinMod.Core.Startup;
+namespace KaguyaSilentRavenSkin.Core.Startup;
 
 internal static class StartupReminderSettings
 {
-    internal const string SaveDirectory = "user://Kugaya.skin/KaguyaSilentRavenSkin";
+    internal const string SaveDirectory = "user://kaguya.config/kaguya.lib/KaguyaSilentRavenSkin";
+    internal const string ModePath = SaveDirectory + "/kaguyaMode.json";
+
+    internal static void MigrateLegacySettings()
+    {
+        // Only read these old locations. All new files go under SaveDirectory.
+        MigrateFrom("user://kaguya.config/Kaguya.lib/KaguyaSilentRavenSkin");
+        MigrateFrom("user://kaguya.config/Kaguya.skin/KaguyaSilentRavenSkin");
+        MigrateFrom("user://kaguya.config/kaguya.skin/KaguyaSilentRavenSkin");
+        MigrateFrom("user://Kugaya.skin/KaguyaSilentRavenSkin");
+    }
+
+    private static void MigrateFrom(string sourceDirectory)
+    {
+        var old = Godot.ProjectSettings.GlobalizePath(sourceDirectory);
+        if (!Directory.Exists(old)) return;
+        var directory = Godot.ProjectSettings.GlobalizePath(SaveDirectory);
+        foreach (var name in new[] { "kaguyaMode.json", "layout.json", "startupReminder.json" })
+        {
+            var source = Path.Combine(old, name);
+            var target = Path.Combine(directory, name);
+            if (!File.Exists(source) || File.Exists(target)) continue;
+            try
+            {
+                Directory.CreateDirectory(directory);
+                File.Copy(source, target, overwrite: false);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                Godot.GD.PushWarning($"[KaguyaSilentRavenSkin] {name}: {ex.Message}");
+            }
+        }
+    }
 
     internal static bool IsDisabled(string directory)
     {
@@ -23,14 +55,16 @@ internal static class StartupReminderSettings
         WriteObject(path, data);
     }
 
-    internal static void SwitchToLive(string directory)
+    internal static void SwitchToLive(string directory) => SaveMode(directory, CharacterMode.Live);
+
+    internal static void SaveMode(string directory, CharacterMode mode)
     {
         string path = Path.Combine(directory, "kaguyaMode.json");
         var data = ReadObject(path);
         data["version"] = 2;
-        data["mode"] = 0;
-        data["hide_mask"] = false;
-        data["hide_anquanku"] = false;
+        data["mode"] = (int)mode;
+        data["hide_mask"] = mode is CharacterMode.LiveCat or CharacterMode.NsfwCat;
+        data["hide_anquanku"] = mode is CharacterMode.Nsfw or CharacterMode.NsfwCat;
         WriteObject(path, data);
     }
 

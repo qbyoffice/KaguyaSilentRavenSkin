@@ -2,7 +2,7 @@ using Godot;
 using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
-namespace SilentSkinMod.Core.Nodes.Screens.Shops;
+namespace KaguyaSilentRavenSkin.Core.Nodes.Screens.Shops;
 
 [GlobalClass]
 public partial class SNMerchantCharacter : NMerchantCharacter

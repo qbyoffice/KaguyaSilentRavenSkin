@@ -1,11 +1,10 @@
-[gd_scene load_steps=26 format=3 uid="uid://fcuocamiai2r"]
+[gd_scene load_steps=25 format=3 uid="uid://fcuocamiai2r"]
 
 [ext_resource type="Shader" uid="uid://bwa5alqqsss7h" path="res://shaders/vfx/vfx_stepped_shader_fire_add.tres" id="3_d7gfu"]
 [ext_resource type="Texture2D" uid="uid://dvrqs4oc7u8c1" path="res://images/vfx/tileable_noise_1.png" id="4_xbqpc"]
 [ext_resource type="Texture2D" uid="uid://c3fjcj3s7ahsu" path="res://images/vfx/light.png" id="5_xp3hp"]
 [ext_resource type="Texture2D" uid="uid://c2gaimscc2lx1" path="res://images/vfx/tileable_noise_2.png" id="6_4op7v"]
 [ext_resource type="SpineSkeletonDataResource" uid="uid://bfgiegm6fg76q" path="res://silent/animations/character_select/characterselect_silent_skel_data.tres" id="6_catwu"]
-[ext_resource type="Script" uid="uid://b0oho7pjc1dtg" path="res://src/Core/Nodes/Animation/NSpineAutoPlayer.cs" id="7_8v4pi"]
 [ext_resource type="Texture2D" uid="uid://d2y3ee2o52m10" path="res://images/vfx/fire/wave_noise_round.png" id="7_i05fu"]
 [ext_resource type="Script" uid="uid://e3nlgaa23pjk" path="res://scenes/backgrounds/little_light_script.gd" id="8_catwu"]
 [ext_resource type="Texture2D" uid="uid://bbp7564qvqp6a" path="res://images/vfx/dot.png" id="9_3lbej"]
@@ -233,10 +232,6 @@ material = SubResource("CanvasItemMaterial_d3thw")
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_d3thw")
 
-[node name="NSpineAutoPlayer" type="Node" parent="SpineSprite"]
-script = ExtResource("7_8v4pi")
-metadata/_custom_type_script = "uid://b0oho7pjc1dtg"
-
 [node name="stink_lines" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_vq3mu")
 position = Vector2(1014.00006, 1040)
@@ -315,10 +310,10 @@ follow_viewport_enabled = true
 [node name="MenuRoot" type="Control" parent="KuguyaLayer"]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 1800.0
-offset_top = 635.0
-offset_right = 1840.0
-offset_bottom = 675.0
+offset_left = 1587.0
+offset_top = 604.0
+offset_right = 1627.0
+offset_bottom = 644.0
 script = ExtResource("15_d3thw")
 option_names = Array[String](["Live mode", "Live mode_cat", "Vanilla", "Vanilla_cat"])
 tex_normal_list = Array[Texture2D]([ExtResource("16_d3thw"), ExtResource("16_d3thw"), ExtResource("16_d3thw"), ExtResource("16_d3thw")])

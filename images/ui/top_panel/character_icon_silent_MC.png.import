@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bv0emkwgqw83a"
-path="res://.godot/imported/SpineAtlasResource.svg-aada5ae5243b26699e3be8e43ffc8474.ctex"
+uid="uid://dg6ulmq8q38v2"
+path="res://.godot/imported/character_icon_silent_MC.png-ef3f6e4501a4cbcfc83769c48157e882.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bin/icons/SpineAtlasResource.svg"
-dest_files=["res://.godot/imported/SpineAtlasResource.svg-aada5ae5243b26699e3be8e43ffc8474.ctex"]
+source_file="res://images/ui/top_panel/character_icon_silent_MC.png"
+dest_files=["res://.godot/imported/character_icon_silent_MC.png-ef3f6e4501a4cbcfc83769c48157e882.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
