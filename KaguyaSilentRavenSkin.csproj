@@ -15,20 +15,12 @@
       <PlatformTarget>x64</PlatformTarget>
     </PropertyGroup>
 
-    <ItemGroup>
-      <Reference Include="0Harmony">
-        <HintPath>D:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\0Harmony.dll</HintPath>
-      </Reference>
-      <Reference Include="GodotSharp">
-        <HintPath>..\libs\GodotSharp.dll</HintPath>
-      </Reference>
-      <Reference Include="sts2">
-        <HintPath>D:\SteamLibrary\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64\sts2.dll</HintPath>
-      </Reference>
-    </ItemGroup>
+    <PropertyGroup>
+      <Sts2RefVersion Condition="'$(Sts2RefVersion)' == ''">0.111.1</Sts2RefVersion>
+    </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Book.StS2.RefLib" Version="0.115.0-beta" />
+      <PackageReference Include="Book.StS2.RefLib" Version="$(Sts2RefVersion)" />
     </ItemGroup>
 
     <ItemGroup>
